@@ -1,85 +1,81 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ShieldCheck } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+
+const CONSENT_KEY = 'storehouse_analytics_consent';
 
 const CookieConsent: React.FC = () => {
+    const { t } = useLanguage();
     const [isVisible, setIsVisible] = useState(false);
+    const [hasChoice, setHasChoice] = useState(false);
 
     useEffect(() => {
-        const consent = localStorage.getItem('cookie_consent_accepted');
-        if (!consent) {
-            const timer = setTimeout(() => setIsVisible(true), 1500);
-            return () => clearTimeout(timer);
-        }
+        const refreshChoice = () => {
+            const choice = localStorage.getItem(CONSENT_KEY);
+            const decided = choice === 'granted' || choice === 'denied';
+            setHasChoice(decided);
+            setIsVisible(!decided);
+        };
+
+        const timer = window.setTimeout(refreshChoice, 1500);
+        document.addEventListener('storehouse-analytics-consent-changed', refreshChoice);
+        window.addEventListener('storage', refreshChoice);
+        return () => {
+            window.clearTimeout(timer);
+            document.removeEventListener('storehouse-analytics-consent-changed', refreshChoice);
+            window.removeEventListener('storage', refreshChoice);
+        };
     }, []);
 
-    const handleAccept = () => {
-        localStorage.setItem('cookie_consent_accepted', 'true');
-        setIsVisible(false);
+    const choose = (choice: 'granted' | 'denied') => {
+        document.dispatchEvent(new CustomEvent('storehouse-analytics-consent-choice', { detail: { choice } }));
     };
-
-    if (!isVisible) return null;
 
     return (
         <AnimatePresence>
-            <motion.div
-                initial={{ y: 100, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: 100, opacity: 0 }}
-                transition={{ type: 'spring', damping: 20, stiffness: 100 }}
-                style={{
-                    position: 'fixed', bottom: '2rem', left: '2rem', right: '2rem',
-                    maxWidth: '100%', width: 'fit-content', margin: '0 auto',
-                    zIndex: 99999, pointerEvents: 'auto'
-                }}
-            >
-                <div style={{
-                    background: 'rgba(15,23,42,0.9)', backdropFilter: 'blur(16px)',
-                    border: '1px solid rgba(255,255,255,0.08)', borderRadius: '20px',
-                    padding: '1.25rem 1.5rem', boxShadow: '0 20px 40px -10px rgba(0,0,0,0.5)',
-                    display: 'flex', alignItems: 'center', gap: '1.5rem',
-                    flexWrap: 'wrap', justifyContent: 'center'
-                }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <div style={{
-                            width: '36px', height: '36px', borderRadius: '10px',
-                            background: 'rgba(37,99,235,0.1)', border: '1px solid rgba(37,99,235,0.2)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#60a5fa'
-                        }}>
-                            <ShieldCheck size={18} />
-                        </div>
-                        <p style={{ color: '#cbd5e1', fontSize: '0.85rem', fontWeight: 500, margin: 0 }}>
-                            We use essential cookies to synchronize your sanctuary records and maintain your secure session.
-                        </p>
+            {isVisible ? (
+                <motion.div
+                    role="region"
+                    aria-label={t('analyticsConsentTitle')}
+                    initial={{ y: 100, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: 100, opacity: 0 }}
+                    transition={{ type: 'spring', damping: 20, stiffness: 100 }}
+                    style={{
+                        position: 'fixed', bottom: '1rem', left: '1rem', right: '1rem',
+                        maxWidth: '900px', margin: '0 auto', zIndex: 99999,
+                        background: 'rgba(15,23,42,0.96)', backdropFilter: 'blur(16px)',
+                        border: '1px solid rgba(255,255,255,0.14)', borderRadius: '16px',
+                        padding: '1rem 1.25rem', boxShadow: '0 16px 40px rgba(0,0,0,0.45)',
+                        color: '#e2e8f0'
+                    }}
+                >
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.8rem' }}>
+                        <ShieldCheck size={20} style={{ flexShrink: 0, color: '#60a5fa', marginTop: '2px' }} />
+                        <p style={{ margin: 0, lineHeight: 1.5, fontSize: '0.9rem' }}>{t('analyticsConsentBody')}</p>
                     </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                        <button 
-                            onClick={handleAccept}
-                            style={{
-                                padding: '0.6rem 1.25rem', borderRadius: '10px', border: 'none',
-                                background: 'linear-gradient(135deg, #2563eb, #1d4ed8)', 
-                                color: 'white', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer',
-                                transition: 'all 0.2s', boxShadow: '0 4px 12px -2px rgba(37,99,235,0.4)',
-                                whiteSpace: 'nowrap'
-                            }}
-                            onFocus={e => (e.target.style.transform = 'translateY(-1px)')}
-                            onBlur={e => (e.target.style.transform = 'translateY(0)')}
-                        >
-                            Accept & Synchronize
+                    <div style={{ display: 'flex', gap: '0.65rem', justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: '0.9rem' }}>
+                        <button type="button" onClick={() => choose('granted')} style={{ border: '0', borderRadius: '8px', padding: '0.65rem 1rem', background: '#2563eb', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>
+                            {t('allowAnalytics')}
                         </button>
-                        <button 
-                            onClick={() => setIsVisible(false)}
-                            style={{ 
-                                padding: '8px', borderRadius: '8px', background: 'none', border: 'none', 
-                                color: '#475569', cursor: 'pointer', transition: 'all 0.2s'
-                            }}
-                        >
-                            <X size={18} />
+                        <button type="button" onClick={() => choose('denied')} style={{ border: '1px solid rgba(255,255,255,0.25)', borderRadius: '8px', padding: '0.65rem 1rem', background: 'transparent', color: '#e2e8f0', fontWeight: 700, cursor: 'pointer' }}>
+                            {t('essentialOnly')}
                         </button>
                     </div>
-                </div>
-            </motion.div>
+                </motion.div>
+            ) : hasChoice ? (
+                <motion.button
+                    type="button"
+                    onClick={() => setIsVisible(true)}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 0.85 }}
+                    exit={{ opacity: 0 }}
+                    style={{ position: 'fixed', bottom: '0.5rem', left: '0.5rem', zIndex: 9998, border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', padding: '0.4rem 0.65rem', background: 'rgba(15,23,42,0.85)', color: '#cbd5e1', fontSize: '0.7rem', cursor: 'pointer' }}
+                >
+                    {t('cookieSettings')}
+                </motion.button>
+            ) : null}
         </AnimatePresence>
     );
 };

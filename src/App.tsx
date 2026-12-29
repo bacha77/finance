@@ -172,6 +172,7 @@ function App() {
 
   useEffect(() => {
     if (window.location.hash.includes('type=signup')) {
+      document.dispatchEvent(new Event('storehouse-signup-completed'));
       setShowSignupSuccess(true);
       window.history.replaceState(null, '', window.location.pathname);
       setTimeout(() => setShowSignupSuccess(false), 8000);
@@ -451,9 +452,12 @@ function App() {
 
   if (!isLoaded) return null;
   if (!isSignedIn) return (
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: 'hsl(var(--bg-main))' }}>
-      <SignIn routing="hash" />
-    </div>
+    <>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: 'hsl(var(--bg-main))' }}>
+        <SignIn routing="hash" />
+      </div>
+      <CookieConsent />
+    </>
   );
 
   if (profileLoading || fetchError) {
