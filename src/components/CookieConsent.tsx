@@ -19,11 +19,11 @@ const CookieConsent: React.FC = () => {
         };
 
         const timer = window.setTimeout(refreshChoice, 1500);
-        window.addEventListener('storehouse-analytics-consent-changed', refreshChoice);
+        document.addEventListener('storehouse-analytics-consent-changed', refreshChoice);
         window.addEventListener('storage', refreshChoice);
         return () => {
             window.clearTimeout(timer);
-            window.removeEventListener('storehouse-analytics-consent-changed', refreshChoice);
+            document.removeEventListener('storehouse-analytics-consent-changed', refreshChoice);
             window.removeEventListener('storage', refreshChoice);
         };
     }, []);
