@@ -58,7 +58,10 @@
     if (choice === 'granted') {
       var wasInitialized = initialized;
       loadAnalytics();
-      if (wasInitialized) window.gtag('event', 'page_view');
+      if (wasInitialized) {
+        window.gtag('consent', 'update', { analytics_storage: 'granted' });
+        window.gtag('event', 'page_view');
+      }
     } else {
       if (initialized && typeof window.gtag === 'function') {
         window.gtag('consent', 'update', { analytics_storage: 'denied' });
@@ -118,6 +121,11 @@
       return;
     }
     window.setTimeout(continueNavigation, 1200);
+  });
+
+  document.addEventListener('storehouse-analytics-consent-choice', function (event) {
+    var choice = event.detail && event.detail.choice;
+    setConsent(choice);
   });
 
   document.addEventListener('storehouse-signup-completed', function () {
