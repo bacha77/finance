@@ -19,15 +19,7 @@
     <meta name="twitter:description" content="The all-in-one financial operating system for modern churches." />
     <meta name="twitter:image" content="https://storehousefinance.net/dashboard-real.png" />
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GMXXKKE38F"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-    
-      gtag('config', 'G-GMXXKKE38F');
-    </script>
+    <script src="/storehouse-analytics.js"></script>
     
     <!-- Sentry Error Monitoring (Placeholder) -->
     <!-- TODO: Replace YOUR_SENTRY_DSN with your actual Sentry DSN -->
@@ -1008,7 +1000,7 @@
                 <button class="lang-btn" onclick="setLang('es')">ES</button>
             </div>
             <a href="/finance/" class="btn btn-ghost" data-en="Sign In" data-es="Iniciar Sesión">Sign In</a>
-            <a href="https://accounts.storehousefinance.net/sign-up" class="btn btn-gold" data-en="Start Free Trial" data-es="Iniciar Prueba Gratis">Start Free Trial</a>
+            <a href="https://accounts.storehousefinance.net/sign-up?redirect_url=https%3A%2F%2Fstorehousefinance.net%2Ffinance%2F" data-track-trial="nav" class="btn btn-gold" data-en="Start Free Trial" data-es="Iniciar Prueba Gratis">Start Free Trial</a>
         </div>
     </nav>
 
@@ -1036,7 +1028,7 @@
         </p>
 
         <div class="hero-ctas">
-            <a href="https://accounts.storehousefinance.net/sign-up" class="btn btn-primary btn-large" data-en="Start Free Trial &rsaquo;" data-es="Iniciar Prueba Gratis &rsaquo;">Start Free Trial &rsaquo;</a>
+            <a href="https://accounts.storehousefinance.net/sign-up?redirect_url=https%3A%2F%2Fstorehousefinance.net%2Ffinance%2F" data-track-trial="hero" class="btn btn-primary btn-large" data-en="Start Free Trial &rsaquo;" data-es="Iniciar Prueba Gratis &rsaquo;">Start Free Trial &rsaquo;</a>
             <a href="#features" class="btn btn-outline btn-large" data-en="Explore Features" data-es="Explorar Características">Explore Features</a>
         </div>
 
@@ -1167,7 +1159,7 @@
                         <li><span class="check">✓</span> <span data-en="Smart Bank Reconciliation" data-es="Conciliación bancaria inteligente">Smart Bank Reconciliation</span></li>
                         <li><span class="check">✓</span> <span data-en="Email & Chat Support" data-es="Soporte por correo y chat">Email & Chat Support</span></li>
                     </ul>
-                    <a href="https://accounts.storehousefinance.net/sign-up" class="btn btn-outline" style="width:100%; justify-content:center;" data-en="Start Free Trial →" data-es="Iniciar Prueba Gratis →">Start Free Trial →</a>
+                    <a href="https://accounts.storehousefinance.net/sign-up?redirect_url=https%3A%2F%2Fstorehousefinance.net%2Ffinance%2F" data-track-trial="starter" class="btn btn-outline" style="width:100%; justify-content:center;" data-en="Start Free Trial →" data-es="Iniciar Prueba Gratis →">Start Free Trial →</a>
                 </div>
 
                 <!-- Growth (Popular) -->
@@ -1190,7 +1182,7 @@
                         <li><span class="check">✓</span> <span data-en="Board-ready GAAP Presentation PDFs" data-es="Informes GAAP listos para juntas">Board-ready GAAP Presentation PDFs</span></li>
                         <li><span class="check">✓</span> <span data-en="Dedicated Priority Support" data-es="Soporte prioritario dedicado">Dedicated Priority Support</span></li>
                     </ul>
-                    <a href="https://accounts.storehousefinance.net/sign-up" class="btn btn-gold" style="width:100%; justify-content:center;" data-en="Start Free Trial →" data-es="Iniciar Prueba Gratis →">Start Free Trial →</a>
+                    <a href="https://accounts.storehousefinance.net/sign-up?redirect_url=https%3A%2F%2Fstorehousefinance.net%2Ffinance%2F" data-track-trial="growth" class="btn btn-gold" style="width:100%; justify-content:center;" data-en="Start Free Trial →" data-es="Iniciar Prueba Gratis →">Start Free Trial →</a>
                 </div>
 
                 <!-- Enterprise -->
@@ -1332,7 +1324,7 @@
                 <p>Join hundreds of churches who have made the switch to Storehouse Finance. Start your free 30-day
                     trial today — no credit card required.</p>
                 <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-                    <a href="https://accounts.storehousefinance.net/sign-up" class="btn btn-gold btn-large">🚀 Start Free Trial</a>
+                    <a href="https://accounts.storehousefinance.net/sign-up?redirect_url=https%3A%2F%2Fstorehousefinance.net%2Ffinance%2F" data-track-trial="footer" class="btn btn-gold btn-large">🚀 Start Free Trial</a>
                     <a href="mailto:hello@storehousefinance.com" class="btn btn-outline btn-large">💬 Talk to Sales</a>
                 </div>
             </div>
@@ -1350,11 +1342,20 @@
                 <li><a href="#features">Features</a></li>
                 <li><a href="#pricing">Pricing</a></li>
                 <li><a href="javascript:void(0)" onclick="showLegal('privacy')" data-en="Privacy Policy" data-es="Política de Privacidad">Privacy Policy</a></li>
+                <li><a href="javascript:void(0)" data-open-analytics-settings data-en="Cookie Settings" data-es="Configuración de cookies">Cookie Settings</a></li>
                 <li><a href="javascript:void(0)" onclick="showLegal('terms')" data-en="Terms of Service" data-es="Términos de Servicio">Terms of Service</a></li>
                 <li><a href="mailto:hello@storehousefinance.com">Contact</a></li>
             </ul>
         </div>
     </footer>
+    <div data-analytics-consent-banner role="region" aria-label="Analytics preferences" hidden style="position:fixed;bottom:1rem;left:1rem;right:1rem;max-width:900px;margin:0 auto;z-index:10000;padding:1rem 1.25rem;background:#0f172a;color:#e2e8f0;border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.45);">
+      <p style="margin:0 0 .85rem;line-height:1.5;font-size:.9rem;" data-en="We use essential cookies for sign-in and core site functions. With your permission, Google Analytics measures page views, trial-button clicks, and completed sign-ups. Google Analytics may collect device and usage information; our events do not include names, email addresses, church names, or financial/member details." data-es="Usamos cookies esenciales para iniciar sesión y las funciones básicas del sitio. Con su permiso, Google Analytics mide vistas de página, clics en botones de prueba y registros completados. Google Analytics puede recopilar información del dispositivo y de uso; nuestros eventos no incluyen nombres, correos electrónicos, nombres de iglesias ni datos financieros o de miembros.">We use essential cookies for sign-in and core site functions. With your permission, Google Analytics measures page views, trial-button clicks, and completed sign-ups. Google Analytics may collect device and usage information; our events do not include names, email addresses, church names, or financial/member details.</p>
+      <div style="display:flex;gap:.65rem;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" data-analytics-choice="granted" data-en="Allow Analytics" data-es="Permitir analíticas" style="border:0;border-radius:8px;padding:.65rem 1rem;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">Allow Analytics</button>
+        <button type="button" data-analytics-choice="denied" data-en="Essential Only" data-es="Solo esenciales" style="border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:.65rem 1rem;background:transparent;color:#e2e8f0;font-weight:700;cursor:pointer;">Essential Only</button>
+      </div>
+    </div>
+
 
     <script>
         function toggleFaq(btn) {
@@ -1434,7 +1435,7 @@
             p3: "3. redundant Infrastructure & Immutable Audit Tracking", 
             pc3: "Your data is mirrored across multiple high-security data centers featuring 24/7 physical monitoring and predictive threat detection. We maintain comprehensive, unalterable system logs of every administrative action and access request to provide a transparent audit trail. Our infrastructure is engineered for 99.99% reliability, ensuring that your financial leadership has constant access to the critical insights required for mission success.",
             p4: "4. Absolute Transparency & Immediate Data Portability", 
-            pc4: "We are committed to total transparency in our role as your technical steward. You have the inherent right to export your congregation’s complete history in industry-standard spreadsheet or PDF formats at any time. We believe that your church should never be locked into a platform; you maintain total control over your records, ensuring that your financial legacy is portable and permanent, regardless of future technology shifts."
+            pc4: "We are committed to total transparency in our role as your technical steward. You have the inherent right to export your congregation’s complete history in industry-standard spreadsheet or PDF formats at any time. We believe that your church should never be locked into a platform; you maintain total control over your records, ensuring that your financial legacy is portable and permanent, regardless of future technology shifts. We also use Google Analytics only when you allow optional analytics. It may collect device and usage information to measure page views, trial-button clicks, and completed sign-ups. Our custom analytics events do not include names, email addresses, church names, or financial/member details. You can change your choice through Cookie Settings."
           },
           es: {
             termsTitle: "Términos Profesionales de Servicio",
@@ -1456,7 +1457,7 @@
             p3: "3. Infraestructura Redundante y Seguimiento de Auditoría Inmutable", 
             pc3: "Sus datos se reflejan en múltiples centros de datos de alta seguridad con monitoreo físico las 24 horas y detección predictiva de amenazas. Mantenemos registros de sistema completos e inalterables de cada acción administrativa para proporcionar una pista de auditoría transparente. Nuestra infraestructura está diseñada para una confiabilidad del 99.99%, asegurando que su liderazgo financiero tenga acceso constante.",
             p4: "4. Transparencia Absoluta y Portabilidad Inmediata de Datos", 
-            pc4: "Estamos comprometidos con la transparencia total en nuestra función como su administrador técnico. Usted tiene el derecho inherente de exportar el historial completo de su congregación en formatos de hoja de cálculo o PDF estándar en cualquier momento. Creemos que su iglesia nunca debería estar bloqueada en una plataforma; usted mantiene el control total sobre sus registros, asegurando que su legado financiero sea portátil y permanente."
+            pc4: "Estamos comprometidos con la transparencia total en nuestra función como su administrador técnico. Usted tiene el derecho inherente de exportar el historial completo de su congregación en formatos de hoja de cálculo o PDF estándar en cualquier momento. Creemos que su iglesia nunca debería estar bloqueada en una plataforma; usted mantiene el control total sobre sus registros, asegurando que su legado financiero sea portátil y permanente. También usamos Google Analytics solo cuando usted permite las analíticas opcionales. Puede recopilar información del dispositivo y de uso para medir vistas de página, clics en botones de prueba y registros completados. Nuestros eventos de analítica no incluyen nombres, correos electrónicos, nombres de iglesias ni datos financieros o de miembros. Puede cambiar su elección en Configuración de cookies."
           }
         };
 
