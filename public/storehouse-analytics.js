@@ -3,10 +3,16 @@
   var CONSENT_KEY = 'storehouse_analytics_consent';
   var GA_SCRIPT_ID = 'storehouse-gtag';
   var initialized = false;
+  var memoryConsent = null;
 
   function getConsent() {
-    try { return window.localStorage.getItem(CONSENT_KEY); }
-    catch (_) { return null; }
+    if (memoryConsent) return memoryConsent;
+    try {
+      return window.localStorage.getItem(CONSENT_KEY) || window.sessionStorage.getItem(CONSENT_KEY);
+    } catch (_) {
+      try { return window.sessionStorage.getItem(CONSENT_KEY); }
+      catch (__) { return null; }
+    }
   }
 
   function ensureGtag() {
@@ -53,8 +59,12 @@
 
   function setConsent(choice) {
     if (choice !== 'granted' && choice !== 'denied') return;
+    memoryConsent = choice;
     try { window.localStorage.setItem(CONSENT_KEY, choice); }
-    catch (_) { return; }
+    catch (_) {
+      try { window.sessionStorage.setItem(CONSENT_KEY, choice); }
+      catch (__) { /* Keep this choice in memory for the current page. */ }
+    }
     if (choice === 'granted') {
       var wasInitialized = initialized;
       loadAnalytics();
@@ -69,7 +79,7 @@
       clearAnalyticsCookies();
     }
     applyBannerState();
-    document.dispatchEvent(new Event('storehouse-analytics-consent-changed'));
+    document.dispatchEvent(new CustomEvent('storehouse-analytics-consent-changed', { detail: { choice: choice } }));
   }
 
   function openSettings() {
