@@ -412,7 +412,7 @@ const Onboarding: React.FC<OnboardingProps> = ({ userId, userEmail, initialName 
                                         Back
                                     </button>
                                     <button onClick={() => setStep(4)} disabled={!churchAddress || !churchCity || !churchState || !churchZip || !churchCountry} className="btn btn-primary" style={{ flex: 1, height: '3.5rem', borderRadius: '16px' }}>
-                                        Finalize Setup <ArrowRight size={18} />
+                                        Continue to Financial Oversight <ArrowRight size={18} />
                                     </button>
                                 </div>
                             </motion.div>
