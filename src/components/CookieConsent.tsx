@@ -11,8 +11,18 @@ const CookieConsent: React.FC = () => {
     const [hasChoice, setHasChoice] = useState(false);
 
     useEffect(() => {
-        const refreshChoice = () => {
-            const choice = localStorage.getItem(CONSENT_KEY);
+        const refreshChoice = (event?: Event) => {
+            let choice: string | null = null;
+            if (event && 'detail' in event) {
+                const eventChoice = (event as CustomEvent<{ choice?: string }>).detail?.choice;
+                if (eventChoice === 'granted' || eventChoice === 'denied') choice = eventChoice;
+            }
+            if (!choice) {
+                try { choice = window.localStorage.getItem(CONSENT_KEY); } catch { /* Storage may be blocked. */ }
+                if (!choice) {
+                    try { choice = window.sessionStorage.getItem(CONSENT_KEY); } catch { /* Use event detail when available. */ }
+                }
+            }
             const decided = choice === 'granted' || choice === 'denied';
             setHasChoice(decided);
             setIsVisible(!decided);
